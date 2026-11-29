@@ -250,7 +250,7 @@ export default function EnvelopeIntro({ soundRef, cardRef, onReveal, onDone }) {
         <p className="label text-[#6E655F]">The engagement of</p>
         <h1 className="mt-3 flex flex-col items-center font-script font-semibold leading-[0.82] text-[#8F6D31]">
           <span className="text-[clamp(54px,16vw,66px)]">Pratistha</span>
-          <span className="my-0.5 text-[clamp(34px,10vw,42px)] text-[#9A7A3E]" aria-label="and">&amp;</span>
+          <span className="relative top-[1.5px] my-0.5 text-[clamp(34px,10vw,42px)] text-[#9A7A3E]" aria-label="and">&amp;</span>
           <span className="text-[clamp(54px,16vw,66px)]">Sandeep</span>
         </h1>
       </header>

@@ -71,8 +71,9 @@ const InvitationCard = forwardRef(function InvitationCard({ revealed, hidden, st
             <span {...r(3)} className="label reveal mt-2.5 text-[12px] text-[#5E5650]">
               Sharma
             </span>
-            {/* Nudged down optically so the ink gap above and below the ampersand matches. */}
-            <span {...r(4)} className="reveal font-script relative top-[1.7px] my-0.5 text-[40px] font-normal leading-none text-[#9A7A3E]" aria-label="and">
+            {/* Optically centred: Sandeep's thin top swash reads as extra whitespace,
+                so the ampersand sits a touch low to even out the gaps above and below. */}
+            <span {...r(4)} className="reveal font-script relative top-[3px] my-0.5 text-[40px] font-normal leading-none text-[#9A7A3E]" aria-label="and">
               &amp;
             </span>
             <span {...r(5)} className="reveal font-script text-[64px] font-semibold leading-[0.9] text-[#8F6D31]">

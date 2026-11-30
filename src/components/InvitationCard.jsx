@@ -1,7 +1,6 @@
 import React, { forwardRef, useState } from 'react';
 import { CalendarPlus, MapPin } from 'lucide-react';
 import { EVENT, googleCalendarUrl } from '../eventDetails';
-import coupleArtwork from '../Actual Couple.webp';
 
 const isAndroid = typeof navigator !== 'undefined' && /android/i.test(navigator.userAgent);
 
@@ -48,10 +47,12 @@ const InvitationCard = forwardRef(function InvitationCard({ revealed, hidden, st
               <div className="aspect-[382/500] overflow-hidden rounded-t-full bg-[#F2EBDF]">
                 {!imgError ? (
                   <img
-                    src={coupleArtwork}
+                    src="/couple-updated.webp"
                     alt="Watercolor illustration of Pratistha and Sandeep beneath a white-and-sage floral arch"
                     width="896"
                     height="1200"
+                    loading="eager"
+                    decoding="async"
                     className="h-full w-full object-cover object-top"
                     onError={() => setImgError(true)}
                     draggable="false"
@@ -65,23 +66,27 @@ const InvitationCard = forwardRef(function InvitationCard({ revealed, hidden, st
 
           {/* Names */}
           <h1 className="mt-8 flex flex-col items-center">
-            <span {...r(2)} className="reveal font-script text-[64px] font-semibold leading-[0.9] text-[#8F6D31]">
-              Pratistha
-            </span>
-            <span {...r(3)} className="label reveal mt-2.5 text-[12px] text-[#5E5650]">
-              Sharma
-            </span>
+            <div className="flex flex-col items-center">
+              <span {...r(2)} className="reveal font-script text-[64px] font-semibold leading-[0.9] text-[#8F6D31]">
+                Pratistha
+              </span>
+              <span {...r(3)} className="label surname reveal mt-2 text-[12px] text-[#5E5650]">
+                Sharma
+              </span>
+            </div>
             {/* Optically centred: Sandeep's thin top swash reads as extra whitespace,
                 so the ampersand sits a touch low to even out the gaps above and below. */}
             <span {...r(4)} className="reveal font-script relative top-[3px] my-0.5 text-[40px] font-normal leading-none text-[#9A7A3E]" aria-label="and">
               &amp;
             </span>
-            <span {...r(5)} className="reveal font-script text-[64px] font-semibold leading-[0.9] text-[#8F6D31]">
-              Sandeep
-            </span>
-            <span {...r(6)} className="label reveal mt-2.5 text-[12px] text-[#5E5650]">
-              Sadhasivam
-            </span>
+            <div className="flex flex-col items-center">
+              <span {...r(5)} className="reveal font-script text-[64px] font-semibold leading-[0.9] text-[#8F6D31]">
+                Sandeep
+              </span>
+              <span {...r(6)} className="label surname reveal mt-2 text-[12px] text-[#5E5650]">
+                Sadhasivam
+              </span>
+            </div>
           </h1>
 
           <Ornament {...r(7)} />

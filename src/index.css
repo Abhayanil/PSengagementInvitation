@@ -51,6 +51,13 @@ body.is-locked {
   text-indent: 0.22em;
 }
 
+/* Surnames sit directly under the script names, so their tracking is
+   tightened to keep the pair reading as one lockup. */
+.surname {
+  letter-spacing: 0.16em;
+  text-indent: 0.16em;
+}
+
 .amp {
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-style: italic;

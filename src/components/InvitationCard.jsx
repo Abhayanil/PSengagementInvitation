@@ -1,7 +1,6 @@
 import React, { forwardRef, useState } from 'react';
 import { CalendarPlus, MapPin } from 'lucide-react';
 import { EVENT, googleCalendarUrl } from '../eventDetails';
-import coupleArtwork from '../Actual Couple.webp';
 
 const isAndroid = typeof navigator !== 'undefined' && /android/i.test(navigator.userAgent);
 
@@ -39,7 +38,7 @@ const InvitationCard = forwardRef(function InvitationCard({ revealed, hidden, st
 
         <div className="relative flex flex-col items-center px-7 pb-11 pt-12 text-center">
           <p {...r(0)} className="label reveal text-[#6E655F]">
-            Together with their families
+            Together with our family
           </p>
 
           {/* Arched portrait */}
@@ -48,10 +47,12 @@ const InvitationCard = forwardRef(function InvitationCard({ revealed, hidden, st
               <div className="aspect-[382/500] overflow-hidden rounded-t-full bg-[#F2EBDF]">
                 {!imgError ? (
                   <img
-                    src={coupleArtwork}
+                    src="/couple-updated.webp"
                     alt="Watercolor illustration of Pratistha and Sandeep beneath a white-and-sage floral arch"
                     width="896"
                     height="1200"
+                    loading="eager"
+                    decoding="async"
                     className="h-full w-full object-cover object-top"
                     onError={() => setImgError(true)}
                     draggable="false"
@@ -65,28 +66,35 @@ const InvitationCard = forwardRef(function InvitationCard({ revealed, hidden, st
 
           {/* Names */}
           <h1 className="mt-8 flex flex-col items-center">
-            <span {...r(2)} className="reveal font-script text-[64px] font-normal leading-[0.9] text-[#8F6D31]">
-              Pratistha
-            </span>
-            <span {...r(3)} className="label reveal mt-2.5 text-[12px] text-[#5E5650]">
-              Sharma
-            </span>
-            <span {...r(4)} className="reveal font-script my-0.5 text-[40px] leading-none text-[#9A7A3E]" aria-label="and">
+            <div className="flex flex-col items-center">
+              <span {...r(2)} className="reveal font-script text-[64px] font-semibold leading-[0.9] text-[#8F6D31]">
+                Pratistha
+              </span>
+              <span {...r(3)} className="label surname reveal mt-2 text-[12px] text-[#5E5650]">
+                Sharma
+              </span>
+            </div>
+            {/* Optically centred: Sandeep's thin top swash reads as extra whitespace,
+                so the ampersand sits a touch low to even out the gaps above and below. */}
+            <span {...r(4)} className="reveal font-script relative top-[3px] my-0.5 text-[40px] font-normal leading-none text-[#9A7A3E]" aria-label="and">
               &amp;
             </span>
-            <span {...r(5)} className="reveal font-script text-[64px] font-normal leading-[0.9] text-[#8F6D31]">
-              Sandeep
-            </span>
-            <span {...r(6)} className="label reveal mt-2.5 text-[12px] text-[#5E5650]">
-              Sadhasivam
-            </span>
+            <div className="flex flex-col items-center">
+              <span {...r(5)} className="reveal font-script text-[64px] font-semibold leading-[0.9] text-[#8F6D31]">
+                Sandeep
+              </span>
+              <span {...r(6)} className="label surname reveal mt-2 text-[12px] text-[#5E5650]">
+                Sadhasivam
+              </span>
+            </div>
           </h1>
 
           <Ornament {...r(7)} />
 
-          <p {...r(8)} className="reveal max-w-[17em] font-serif text-[19px] italic leading-[1.45] text-[#3D3833] [text-wrap:balance]">
-            Two hearts, one journey. Join us as we celebrate our engagement with love and laughter.
-          </p>
+          <div {...r(8)} className="reveal flex flex-col items-center font-serif text-[clamp(11px,3.6vw,16px)] italic leading-[1.7] tracking-[-0.025em] text-[#3D3833]">
+            <span>Two hearts, one journey!</span>
+            <span>Join us, as we celebrate our engagement with love and Laughter.</span>
+          </div>
 
           {/* Date */}
           <div {...r(9)} className="reveal mt-9 flex flex-col items-center">
@@ -102,7 +110,7 @@ const InvitationCard = forwardRef(function InvitationCard({ revealed, hidden, st
           {/* Venue */}
           <div {...r(10)} className="reveal mt-7">
             <p className="label text-[12px] text-[#5E5650]">Venue</p>
-            <p className="mt-1.5 font-serif text-[26px] leading-tight text-[#2C2A29] [font-variant-numeric:lining-nums]">{EVENT.venueName}</p>
+            <p className="mt-1.5 font-serif text-[26px] font-semibold leading-tight text-[#2C2A29] [font-variant-numeric:lining-nums]">{EVENT.venueName}</p>
             {EVENT.venueAddress && (
               <p className="mx-auto mt-1 max-w-[16em] font-serif text-[17px] leading-snug text-[#5E5650]">{EVENT.venueAddress}</p>
             )}

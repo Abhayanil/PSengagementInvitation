@@ -38,10 +38,10 @@ export default function WaxSeal({ className = '', idPrefix = 'seal' }) {
 
       {/* Debossed monogram: dark lower edge + light upper edge */}
       <g fontFamily="'Cormorant Garamond', Georgia, serif" fontStyle="italic" textAnchor="middle">
-        <text x="60" y="72" fontSize="34" fontWeight="500" fill="#F4DCA4" opacity="0.55" transform="translate(0 0.9)">
+        <text x="60" y="72" fontSize="34" fontWeight="600" fill="#F4DCA4" opacity="0.55" transform="translate(0 0.9)">
           P<tspan fontSize="22" dx="1" dy="-2">&amp;</tspan><tspan dx="1" dy="2">S</tspan>
         </text>
-        <text x="60" y="72" fontSize="34" fontWeight="500" fill="#5A400F" opacity="0.9">
+        <text x="60" y="72" fontSize="34" fontWeight="600" fill="#5A400F" opacity="0.9">
           P<tspan fontSize="22" dx="1" dy="-2">&amp;</tspan><tspan dx="1" dy="2">S</tspan>
         </text>
       </g>
